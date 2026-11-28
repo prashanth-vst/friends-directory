@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Friend Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 th:text="${friend.id == null ? 'Add Friend' : 'Edit Friend'}">
+        Friend Details
+    </h1>
+
+    <form th:object="${friend}"
+          th:action="${friend.id == null ? '/friends' : '/friends/' + friend.id}"
+          method="post">
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}">
+        <p class="error" th:errors="*{name}"></p>
+
+        <label>Mobile Number</label>
+        <input type="text" th:field="*{mobileNumber}">
+        <p class="error" th:errors="*{mobileNumber}"></p>
+
+        <label>Birthdate</label>
+        <input type="date" th:field="*{birthdate}">
+        <p class="error" th:errors="*{birthdate}"></p>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}">
+        <p class="error" th:errors="*{email}"></p>
+
+        <button type="submit">Save</button>
+
+        <a th:href="@{/}">Cancel</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
